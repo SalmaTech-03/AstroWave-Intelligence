@@ -38,6 +38,8 @@ The core of the project is a **Convolutional Neural Network (CNN)** that has bee
 
 The repository is organized into a modular and scalable structure:
 AstroWave-Intelligence/
+Code
+---
 │
 ├── app.py # Main Flask web application
 ├── Dockerfile # Docker configuration for deployment
@@ -58,7 +60,7 @@ AstroWave-Intelligence/
 ├── model.py # The CNN model architecture
 ├── train.py # Script to train the model
 └── evaluate.py # Script to evaluate the final model
-code
+
 Code
 ---
 
