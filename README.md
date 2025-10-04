@@ -33,35 +33,6 @@ The core of the project is a **Convolutional Neural Network (CNN)** that has bee
 *   **Deployment:** Docker, Hugging Face Spaces, Git LFS
 
 ---
-
-## 📂 Project Structure
-
-The repository is organized into a modular and scalable structure:
-AstroWave-Intelligence/
-Code
----
-│
-├── app.py # Main Flask web application
-├── Dockerfile # Docker configuration for deployment
-├── README.md # You are here!
-├── requirements.txt # Python dependencies
-│
-├── data/ # (local) Holds raw and processed data
-├── models/ # Contains the final trained .h5 model
-├── notebooks/ # Jupyter notebooks for exploration and prototyping
-├── reports/ # Evaluation reports and figures (e.g., confusion matrix)
-├── static/ # CSS, JS, and saved image assets for the web app
-├── templates/ # HTML files for the Flask web app
-│
-└── src/ # Core source code for the project
-├── preprocess.py # Data fetching and signal processing pipeline
-├── build_dataset.py # Script to generate the training dataset
-├── data_loader.py # TensorFlow data loader for training
-├── model.py # The CNN model architecture
-├── train.py # Script to train the model
-└── evaluate.py # Script to evaluate the final model
-
-Code
 ---
 
 ## ⚙️ Setup and Local Usage
