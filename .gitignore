@@ -1,0 +1,20 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.venv/
+
+# Data files - We don't push large data to GitHub
+data/processed/
+
+# VS Code
+.vscode/
+
+# IDE files
+.idea/

@@ -1,0 +1,176 @@
+<!-- templates/result.html -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles - Same as index.html */
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        /* Animated Starfield Background - Same as index.html */
+        .stars {
+            background: #000 url(https://www.transparenttextures.com/patterns/stardust.png);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+        }
+        .stars.stars1 {
+            animation: move-twink-back 200s linear infinite;
+        }
+        .stars.stars2 {
+            animation: move-twink-back 150s linear infinite;
+        }
+        .stars.stars3 {
+            animation: move-twink-back 100s linear infinite;
+        }
+
+        @keyframes move-twink-back {
+            from {background-position:0 0;}
+            to {background-position:-10000px 5000px;}
+        }
+
+        /* Main container for centering content - Same as index.html */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* The "Glass" Panel - Same as index.html */
+        .main-panel {
+            background: rgba(10, 14, 33, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(137, 72, 255, 0.5);
+            border-radius: 20px;
+            padding: 40px 50px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(137, 72, 255, 0.3);
+            max-width: 900px;
+        }
+
+        /* Title - "Scan Complete" */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #e0e0ff;
+            font-size: 2.5em;
+            margin: 0 0 20px 0;
+            text-shadow: 0 0 10px #9f5cff, 0 0 20px #9f5cff;
+        }
+        
+        /* Result Text Styling */
+        .result-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        /* Special styles for SIGNAL DETECTED */
+        .signal {
+            color: #4dff91; /* Bright green */
+            text-shadow: 0 0 15px #4dff91;
+            background: rgba(77, 255, 145, 0.1);
+            border: 1px solid rgba(77, 255, 145, 0.5);
+        }
+        
+        /* Special styles for Noise Detected */
+        .noise {
+            color: #ff9966; /* Orange/Red */
+            text-shadow: 0 0 15px #ff9966;
+            background: rgba(255, 153, 102, 0.1);
+            border: 1px solid rgba(255, 153, 102, 0.5);
+        }
+        
+        h2 {
+            color: #c0c0ff;
+            font-weight: 400;
+            margin-top: 30px;
+        }
+        
+        /* Image Styling */
+        .q-transform-img {
+            margin-top: 10px;
+            max-width: 100%;
+            border: 2px solid rgba(137, 72, 255, 0.6);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(137, 72, 255, 0.4);
+        }
+        
+        /* "Try Again" Button Styling */
+        a {
+            display: inline-block;
+            margin-top: 40px;
+            font-family: 'Orbitron', sans-serif;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8948ff, #5c00d4);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(137, 72, 255, 0.4);
+        }
+        
+        a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(137, 72, 255, 0.8);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Animated starfield background -->
+    <div class="stars stars1"></div>
+    <div class="stars stars2"></div>
+    <div class="stars stars3"></div>
+
+    <div class="container">
+        <div class="main-panel">
+            <h1>Scan Complete</h1>
+
+            <!-- Dynamically set the class to 'signal' or 'noise' -->
+            <div class="result-text {% if 'SIGNAL' in prediction_text %}signal{% else %}noise{% endif %}">
+                {{ prediction_text }}
+            </div>
+            
+            {% if image_file %}
+                <h2>Event Visualization Matrix:</h2>
+                <img src="{{ image_file }}" alt="Q-Transform" class="q-transform-img">
+            {% endif %}
+            
+            <a href="/">NEW SCAN</a>
+        </div>
+    </div>
+
+</body>
+</html>
