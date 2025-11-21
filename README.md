@@ -1,8 +1,4 @@
-## 🚀 Live Demo
 
-**Experience the project live! Deployed and hosted on Hugging Face Spaces:**
-
-### [➡️ Launch AstroWave Intelligence](https://huggingface.co/spaces/YOUR_GITHUB_USERNAME/YOUR_SPACE_NAME)
 
 ---
 
