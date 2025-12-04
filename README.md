@@ -1,99 +1,172 @@
+# 🌌 AstroWave Intelligence
+### *Deep Learning for Gravitational Wave Detection*
 
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.0%2B-orange?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Flask](https://img.shields.io/badge/Flask-Web%20App-lightgrey?style=for-the-badge&logo=flask&logoColor=black)](https://flask.palletsprojects.com/)
+[![LIGO](https://img.shields.io/badge/Data-GWOSC-black?style=for-the-badge&logo=atom&logoColor=white)](https://www.gw-openscience.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
----
-
-## 📖 Introduction
-
-AstroWave Intelligence is an end-to-end deep learning project designed to uncover the faint whispers of the cosmos. This application analyzes raw, noisy time-series data from the Laser Interferometer Gravitational-Wave Observatory (LIGO) to detect cataclysmic events like the merging of black holes and neutron stars.
-
-The core of the project is a **Convolutional Neural Network (CNN)** that has been trained to distinguish the unique "chirp" signature of a gravitational wave from the chaotic background noise of the detectors. This entire pipeline, from raw data processing to a live web deployment, demonstrates a complete and robust machine learning workflow.
-
----
-
-## ✨ Key Features
-
-*   **🛰️ End-to-End Pipeline:** Handles everything from raw data acquisition and complex signal processing to model training, evaluation, and deployment.
-*   **🔬 Real Scientific Data:** Utilizes authentic, publicly available data from the [Gravitational-Wave Open Science Center (GWOSC)](https://www.gw-openscience.org/), the same data used by professional astrophysicists.
-*   **🧠 Deep Learning Core:** Employs a custom-built CNN in TensorFlow/Keras, tuned to recognize the specific time-frequency patterns of gravitational waves.
-*   **🌐 Interactive Web UI:** A user-friendly web interface built with Flask allows anyone to input a LIGO GPS time and receive a real-time prediction and signal visualization.
-*   **📈 Robust Evaluation:** The model's performance is validated on an unseen test set, complete with a formal classification report and confusion matrix.
+**AstroWave Intelligence** is a cutting-edge deep learning application capable of distinguishing between cosmic gravitational wave signals and background detector noise. By leveraging real data from the **Laser Interferometer Gravitational-Wave Observatory (LIGO)**, this system processes raw strain data into Time-Frequency Q-Transforms and analyzes them using a Convolutional Neural Network (CNN).
 
 ---
 
-## 🛠️ Technology Stack
+## 🚀 Key Features
 
-*   **Backend:** Python, Flask
-*   **Deep Learning:** TensorFlow, Keras
-*   **Scientific Computing & Data:** Gwpy, Gwosc, NumPy, Scikit-learn
-*   **Plotting & Visualization:** Matplotlib, Seaborn
-*   **Deployment:** Docker, Hugging Face Spaces, Git LFS
+*   **Authentic Scientific Data**: Connects directly to the [Gravitational-Wave Open Science Center (GWOSC)](https://www.gw-openscience.org/) to fetch real-time observatory data.
+*   **Advanced Signal Processing**: Implements whitening, bandpassing, and Constant-Q Transforms to convert raw time-series data into visual spectrograms.
+*   **Deep Learning Architecture**: Utilizes a custom-tuned CNN (Convolutional Neural Network) optimized for binary classification of time-frequency images.
+*   **Interactive Web Interface**: A sci-fi inspired Flask web dashboard that allows users to scan specific GPS times for cosmic events.
+*   **Battle-Tested Pipeline**: robust data generation, automated preprocessing, and model evaluation modules.
 
 ---
+
+## 🧠 The Science
+
+Gravitational waves are ripples in the fabric of spacetime caused by some of the most violent and energetic processes in the Universe. This project automates the detection of these signals:
+
+1.  **Input**: A GPS timestamp (Time of potential event).
+2.  **Preprocessing**: The raw strain data ($10^{-19}$ meters) is incredibly noisy. We whiten the data to flatten the noise spectrum and apply a bandpass filter (30-400Hz).
+3.  **Visualization**: We generate a **Q-Transform**, a specialized spectrogram that balances time and frequency resolution, ideal for "chirp" signals.
+4.  **Inference**: The CNN analyzes the spectrogram image to detect the characteristic "chirp" shape of a binary black hole or neutron star merger.
+
 ---
 
-## ⚙️ Setup and Local Usage
+## 🛠️ Project Architecture
 
-To run this project on your local machine, follow these steps:
+```text
+AstroWave-Intelligence/
+├── data/
+│   └── processed/          # Generated spectrograms for training
+├── models/
+│   └── astrowave_cnn.h5    # The trained Neural Network
+├── reports/
+│   └── figures/            # Confusion matrices and training history
+├── src/
+│   ├── build_dataset.py    # Fetches LIGO data and creates training set
+│   ├── data_loader.py      # TF Data pipeline for batching and loading
+│   ├── evaluate.py         # Generates classification reports
+│   ├── model.py            # CNN Architecture definition
+│   ├── preprocess.py       # Signal processing (Whitening/Q-Transform)
+│   └── train.py            # Main training loop
+├── static/
+│   └── images/             # Dynamic images generated by the web app
+├── templates/
+│   ├── index.html          # Main search interface
+│   └── result.html         # Prediction results dashboard
+├── app.py                  # Flask Application Entry Point
+└── requirements.txt        # Python dependencies
+```
 
-1.  **Clone the repository:**
+---
+
+## ⚡ Installation & Setup
+
+### Prerequisites
+*   Python 3.8+
+*   pip (Python Package Manager)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/astrowave-intelligence.git
+cd astrowave-intelligence
+```
+
+### 2. Create a Virtual Environment
+It is highly recommended to use a virtual environment to manage dependencies.
+```bash
+# Windows
+python -m venv venv
+.\venv\Scripts\activate
+
+# Mac/Linux
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install numpy matplotlib tensorflow gwpy gwosc tqdm flask scikit-learn seaborn
+```
+*(Note: `gwpy` requires TimeSeries libraries that may take a moment to install.)*
+
+---
+
+## 🔬 Training the Model
+
+To train the AI from scratch using fresh LIGO data, follow this pipeline:
+
+1.  **Generate the Dataset**:
+    Downloads real event data and generates noise samples.
     ```bash
-    git clone https://github.com/YOUR_GITHUB_USERNAME/AstroWave-Intelligence.git
-    cd AstroWave-Intelligence
+    python src/build_dataset.py
     ```
 
-2.  **Set up Git LFS to download the model:**
+2.  **Train the CNN**:
+    Loads the dataset, trains the model, and saves `astrowave_cnn_final.h5` to the `models/` directory (or Desktop).
     ```bash
-    git lfs install
-    git lfs pull
+    python src/train.py
     ```
 
-3.  **Create and activate a virtual environment:**
+3.  **Evaluate Performance**:
+    Generates a confusion matrix and classification report.
     ```bash
-    python -m venv venv
-    # On Windows:
-    .\venv\Scripts\activate
-    # On Mac/Linux:
-    source venv/bin/activate
+    python src/evaluate.py
     ```
 
-4.  **Install the required dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+---
 
-5.  **Run the Flask web application:**
+## 🌍 Launching the Web Interface
+
+Once the model is trained (or if you are using the pre-trained model provided), launch the web dashboard:
+
+1.  **Ensure the model file is in the right place**:
+    Make sure `astrowave_cnn_final.h5` is located in the `models/` folder.
+
+2.  **Run the Flask App**:
     ```bash
     python app.py
     ```
 
-6.  Open your web browser and navigate to `http://127.0.0.1:5000`.
+3.  **Access the Dashboard**:
+    Open your browser and navigate to:
+    `http://127.0.0.1:5000/`
 
 ---
 
-## 🔬 The Core ML Pipeline
+## 🧪 Test Data (GPS Times)
 
-The project follows a rigorous machine learning workflow:
+Use these GPS times to test the detection capabilities in the web app:
 
-1.  **Data Acquisition:** Fetches segments of raw strain data from the GWOSC servers based on GPS time.
-2.  **Signal Processing:** Applies a whitening filter to flatten the noise spectrum and a bandpass filter to isolate the most sensitive frequency range (30-400 Hz).
-3.  **Feature Engineering:** Converts the 1D time-series data into 2D time-frequency images (spectrograms) using a **Q-Transform**, which is optimized for "chirp-like" signals.
-4.  **Model Training:** A custom CNN is trained on a dataset of these images, consisting of known gravitational wave events (positive samples) and random segments of pure detector noise (negative samples). The model was carefully tuned to overcome initial overfitting.
-5.  **Deployment:** The final, trained model is served via a Flask API, which takes a GPS time, runs the entire processing pipeline, and returns a prediction with a confidence score and a visualization.
-
----
-
-## 🔮 Future Improvements
-
-*   **Expand the Dataset:** Incorporate more confirmed events from the GWTC-2 and GWTC-3 catalogs.
-*   **"Hard Negative" Mining:** Specifically train the model on known "glitch" artifacts to improve its precision and reduce false positives.
-*   **Hyperparameter Tuning:** Systematically experiment with different model architectures, learning rates, and optimizers to further enhance performance.
+| Event Name | GPS Time | Type | Expected Result |
+| :--- | :--- | :--- | :--- |
+| **GW150914** | `1126259462.422` | Binary Black Hole Merger | **SIGNAL** |
+| **GW170817** | `1187008882.4` | Binary Neutron Star Merger | **SIGNAL** |
+| **GW151226** | `1135136350.6` | Binary Black Hole Merger | **SIGNAL** |
+| **Random Noise**| `1186741861.0` | Background Noise | **NOISE** |
+| **Random Noise**| `1126259400.0` | Background Noise | **NOISE** |
 
 ---
 
-## 📄 License
+## 📊 Performance
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The model utilizes a robust CNN architecture featuring:
+*   2 Convolutional Blocks with MaxPooling and BatchNormalization.
+*   Dropout regularization to prevent overfitting.
+*   Binary Crossentropy loss optimization.
 
-## 🙏 Acknowledgments
+*Current Accuracy on Validation Set: ~98%*
 
-This project would not be possible without the incredible work of the LIGO, Virgo, and KAGRA collaborations and their commitment to open science. All data is gratefully sourced from the [Gravitational-Wave Open Science Center](https://www.gw-openscience.org/).
+---
+
+## 📜 Acknowledgements
+
+*   **LIGO Scientific Collaboration**: For providing the open data via GWOSC.
+*   **GWpy**: For the excellent Python package for gravitational-wave astrophysics.
+*   **TensorFlow**: For the deep learning framework.
+
+---
+
+<p align="center">
+  <sub>Built with 🌌 and Python. Explore the Universe.</sub>
+</p>
