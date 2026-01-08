@@ -1,4 +1,4 @@
-# 🌌 AstroWave Intelligence
+#  AstroWave Intelligence
 ### *Deep Learning for Gravitational Wave Detection*
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -11,7 +11,7 @@
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 *   **Authentic Scientific Data**: Connects directly to the [Gravitational-Wave Open Science Center (GWOSC)](https://www.gw-openscience.org/) to fetch real-time observatory data.
 *   **Advanced Signal Processing**: Implements whitening, bandpassing, and Constant-Q Transforms to convert raw time-series data into visual spectrograms.
@@ -21,7 +21,7 @@
 
 ---
 
-## 🧠 The Science
+##  The Science
 
 Gravitational waves are ripples in the fabric of spacetime caused by some of the most violent and energetic processes in the Universe. This project automates the detection of these signals:
 
@@ -32,7 +32,7 @@ Gravitational waves are ripples in the fabric of spacetime caused by some of the
 
 ---
 
-## 🛠️ Project Architecture
+##  Project Architecture
 
 ```text
 AstroWave-Intelligence/
@@ -60,7 +60,7 @@ AstroWave-Intelligence/
 
 ---
 
-## ⚡ Installation & Setup
+##  Installation & Setup
 
 ### Prerequisites
 *   Python 3.8+
@@ -92,7 +92,7 @@ pip install numpy matplotlib tensorflow gwpy gwosc tqdm flask scikit-learn seabo
 
 ---
 
-## 🔬 Training the Model
+##  Training the Model
 
 To train the AI from scratch using fresh LIGO data, follow this pipeline:
 
@@ -116,7 +116,7 @@ To train the AI from scratch using fresh LIGO data, follow this pipeline:
 
 ---
 
-## 🌍 Launching the Web Interface
+##  Launching the Web Interface
 
 Once the model is trained (or if you are using the pre-trained model provided), launch the web dashboard:
 
@@ -134,7 +134,7 @@ Once the model is trained (or if you are using the pre-trained model provided), 
 
 ---
 
-## 🧪 Test Data (GPS Times)
+##  Test Data (GPS Times)
 
 Use these GPS times to test the detection capabilities in the web app:
 
@@ -148,7 +148,7 @@ Use these GPS times to test the detection capabilities in the web app:
 
 ---
 
-## 📊 Performance
+##  Performance
 
 The model utilizes a robust CNN architecture featuring:
 *   2 Convolutional Blocks with MaxPooling and BatchNormalization.
@@ -159,7 +159,7 @@ The model utilizes a robust CNN architecture featuring:
 
 ---
 
-## 📜 Acknowledgements
+##  Acknowledgements
 
 *   **LIGO Scientific Collaboration**: For providing the open data via GWOSC.
 *   **GWpy**: For the excellent Python package for gravitational-wave astrophysics.
@@ -167,6 +167,3 @@ The model utilizes a robust CNN architecture featuring:
 
 ---
 
-<p align="center">
-  <sub>Built with 🌌 and Python. Explore the Universe.</sub>
-</p>
